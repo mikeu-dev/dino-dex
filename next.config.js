@@ -27,6 +27,12 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'dinosaur-facts-api.shultzlab.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
