@@ -9,9 +9,8 @@ interface DinoCardProps {
 
 export function DinoCard({ dinosaur }: DinoCardProps) {
   const slug = dinosaur.name.toLowerCase().replace(/\s+/g, '-');
-  const imageUrl = `https://dinosaur-facts-api.shultzlab.com/images/${slug}.png`;
   const imageSeed = dinosaur.name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const fallbackImageUrl = `https://picsum.photos/seed/${imageSeed}/600/400`;
+  const imageUrl = `https://picsum.photos/seed/${imageSeed}/600/400`;
 
   return (
     <Link href={`/articles/${slug}`} className="group block h-full">
@@ -22,14 +21,8 @@ export function DinoCard({ dinosaur }: DinoCardProps) {
               src={imageUrl}
               alt={dinosaur.name}
               fill
-              className="object-contain transition-transform duration-300 group-hover:scale-105 p-4"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
               data-ai-hint="dinosaur"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.src = fallbackImageUrl;
-                target.classList.add('object-cover');
-                target.classList.remove('object-contain', 'p-4');
-              }}
               />
           </div>
         </CardHeader>

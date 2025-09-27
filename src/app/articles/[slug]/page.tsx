@@ -58,9 +58,8 @@ export default async function ArticlePage({ params }: Props) {
     notFound();
   }
 
-  const imageUrl = `https://dinosaur-facts-api.shultzlab.com/images/${params.slug}.png`;
   const imageSeed = dinosaur.name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const fallbackImageUrl = `https://picsum.photos/seed/${imageSeed}/1280/720`;
+  const imageUrl = `https://picsum.photos/seed/${imageSeed}/1280/720`;
 
   return (
     <article className="max-w-6xl mx-auto">
@@ -72,15 +71,9 @@ export default async function ArticlePage({ params }: Props) {
                 src={imageUrl}
                 alt={dinosaur.name}
                 fill
-                className="object-contain p-4"
+                className="object-cover"
                 priority
                 data-ai-hint="dinosaur"
-                 onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = fallbackImageUrl;
-                    target.classList.add('object-cover');
-                    target.classList.remove('object-contain', 'p-4');
-                  }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-0 left-0 p-6">
