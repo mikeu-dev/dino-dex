@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { DinoCard } from '@/components/DinoCard';
 import { Dinosaur } from '@/lib/types';
 import { Search } from '@/components/Search';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 async function getDinosaurs(): Promise<Dinosaur[]> {
   try {
@@ -24,8 +25,8 @@ export default async function Home() {
   const dinosaurs = await getDinosaurs();
   const sortedDinos = dinosaurs.sort((a, b) => a.name.localeCompare(b.name));
   
-  const heroImage = {
-      imageUrl: "https://dinosaur-facts-api.shultzlab.com/images/tyrannosaurus.png",
+  const heroImage = placeholderImages.find(img => img.id === 'dino-hero-image') || {
+      imageUrl: "https://picsum.photos/seed/hero/1280/720",
       imageHint: "dinosaur nature"
   };
 
