@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 9002",
+    "dev": "next dev -p 9002",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
     "build": "node scripts/build-search.js && NODE_ENV=production next build",
@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@genkit-ai/googleai": "^1.14.1",
-    "@genkit-ai/next": "^1.14.1",
+    "@genkit-ai/googleai": "1.0.0-beta.23",
+    "@genkit-ai/next": "1.0.0-beta.23",
     "@hookform/resolvers": "^3.9.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
@@ -43,7 +43,7 @@
     "embla-carousel-react": "^8.1.7",
     "firebase": "^10.12.4",
     "flexsearch": "^0.7.31",
-    "genkit": "^1.14.1",
+    "genkit": "1.0.0-beta.23",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.417.0",
     "next": "14.2.5",
@@ -67,7 +67,7 @@
     "@types/react-dom": "^18.3.0",
     "eslint": "^8",
     "eslint-config-next": "14.2.5",
-    "genkit-cli": "^1.14.1",
+    "genkit-cli": "1.0.0-beta.23",
     "postcss": "^8.4.39",
     "tailwindcss": "^3.4.6",
     "typescript": "^5.5.4"
