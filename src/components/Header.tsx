@@ -19,12 +19,6 @@ export function Header() {
               Beranda
             </Link>
             <Link
-              href="/dinos"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              Dinos
-            </Link>
-            <Link
               href="/about"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
