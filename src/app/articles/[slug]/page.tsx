@@ -59,7 +59,8 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   const imageUrl = `https://dinosaur-facts-api.shultzlab.com/images/${params.slug}.png`;
-  const fallbackImageUrl = `https://picsum.photos/seed/${dinosaur.name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)}/1280/720`;
+  const imageSeed = dinosaur.name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const fallbackImageUrl = `https://picsum.photos/seed/${imageSeed}/1280/720`;
 
   return (
     <article className="max-w-6xl mx-auto">
