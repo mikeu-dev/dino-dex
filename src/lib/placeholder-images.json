@@ -17,6 +17,24 @@
       "description": "A swift Velociraptor hunting in a pack.",
       "imageUrl": "https://images.unsplash.com/photo-1620073119058-711a3240980f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaW5vc2F1ciUyMHJlcHRpbGV8ZW58MHx8fHwxNzU4OTgyNzIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dinosaur reptile"
+    },
+    {
+      "id": "stegosaurus-image",
+      "description": "A Stegosaurus with its iconic back plates.",
+      "imageUrl": "https://images.unsplash.com/photo-1574165425594-7090f32cea9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaW5vc2F1ciUyMHBsYXRlc3xlbnwwfHx8fDE3NTg4NjMyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dinosaur plates"
+    },
+    {
+      "id": "ankylosaurus-image",
+      "description": "An Ankylosaurus showing its armored back and club tail.",
+      "imageUrl": "https://images.unsplash.com/photo-1576503205892-b93e3a1881b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaW5vc2F1ciUyMGFybW9yfGVufDB8fHx8MTc1ODk4ODcyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dinosaur armor"
+    },
+    {
+      "id": "brachiosaurus-image",
+      "description": "A Brachiosaurus with its long neck reaching for leaves.",
+      "imageUrl": "https://images.unsplash.com/photo-1741973623912-1bfc3af84ca2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsb25nLW5lY2slMjBkaW5vc2F1cnxlbnwwfHx8fDE3NTg5ODg3Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "long-neck dinosaur"
     }
   ]
 }
