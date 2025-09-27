@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: Props) {
     };
   } catch (error) {
     return {
-      title: 'Not Found | DinoDex',
-      description: 'The page you are looking for does not exist.',
+      title: 'Tidak Ditemukan | DinoDex',
+      description: 'Halaman yang Anda cari tidak ada.',
     };
   }
 }
@@ -50,46 +50,49 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article className="max-w-6xl mx-auto">
-      <header className="mb-8">
-        <h1 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter mb-2 text-primary">
-          {meta.title}
-        </h1>
-        <p className="text-lg md:text-xl text-muted-foreground">{meta.summary}</p>
-        <div className="mt-4 flex items-center space-x-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1.5">
-                <User className="h-4 w-4" />
-                <span>{meta.discovered_by}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4" />
-                <span>{meta.readingTime}</span>
-            </div>
-             <div className="flex items-center gap-1.5">
-                <BookOpen className="h-4 w-4" />
-                <span>{meta.license}</span>
-            </div>
-        </div>
-      </header>
-
-      <div className="grid lg:grid-cols-4 gap-8">
+      <div className="grid lg:grid-cols-4 gap-12">
         <div className="lg:col-span-3">
-          <div className="relative aspect-video w-full mb-8 rounded-lg overflow-hidden shadow-lg">
-            <Image
-              src={image.imageUrl}
-              alt={meta.title}
-              fill
-              className="object-cover"
-              priority
-              data-ai-hint={image.imageHint}
-            />
-          </div>
+           <header className="mb-8">
+            <div className="relative aspect-video w-full mb-8 rounded-lg overflow-hidden shadow-xl">
+              <Image
+                src={image.imageUrl}
+                alt={meta.title}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={image.imageHint}
+              />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+               <div className="absolute bottom-0 left-0 p-6">
+                 <h1 className="font-headline text-4xl md:text-6xl font-extrabold tracking-tighter text-white text-shadow-lg">
+                    {meta.title}
+                  </h1>
+               </div>
+            </div>
+            
+            <p className="text-lg md:text-xl text-muted-foreground">{meta.summary}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                <div className="flex items-center gap-1.5">
+                    <User className="h-4 w-4" />
+                    <span>{meta.discovered_by}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                    <Clock className="h-4 w-4" />
+                    <span>{meta.readingTime}</span>
+                </div>
+                 <div className="flex items-center gap-1.5">
+                    <BookOpen className="h-4 w-4" />
+                    <span>{meta.license}</span>
+                </div>
+            </div>
+          </header>
           
-          <div className="prose dark:prose-invert max-w-none prose-p:text-lg prose-p:leading-relaxed prose-headings:font-headline prose-headings:text-primary prose-a:text-accent hover:prose-a:text-accent/80">
+          <div className="prose prose-lg dark:prose-invert max-w-none prose-p:leading-relaxed prose-headings:font-headline prose-headings:text-primary prose-a:text-primary hover:prose-a:underline">
             <MDXRemote source={content} />
           </div>
         </div>
 
-        <aside className="lg:col-span-1 space-y-6">
+        <aside className="lg:col-span-1 space-y-8">
           <Infobox meta={meta} />
           <RelatedArticles 
             currentArticleTitle={meta.title}

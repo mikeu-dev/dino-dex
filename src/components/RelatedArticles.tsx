@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getRelatedArticles } from '@/app/actions';
 import { Book, BrainCircuit } from 'lucide-react';
-import { ArticleFrontmatter } from '@/lib/types';
 
 interface RelatedArticlesProps {
   currentArticleTitle: string;
@@ -28,7 +27,7 @@ export function RelatedArticles({ currentArticleTitle, currentArticleContent, al
         });
         setRelated(suggestions.relatedArticles);
       } catch (error) {
-        console.error("Failed to fetch related articles:", error);
+        console.error("Gagal mengambil artikel terkait:", error);
       } finally {
         setLoading(false);
       }
@@ -37,15 +36,15 @@ export function RelatedArticles({ currentArticleTitle, currentArticleContent, al
     fetchRelated();
   }, [currentArticleTitle, currentArticleContent, allArticleTitles]);
   
-  const slugify = (title: string) => title.toLowerCase().replace(/\s+/g, '-');
+  const slugify = (title: string) => title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
   if (loading) {
     return (
-      <Card>
+      <Card className="bg-transparent border-none shadow-none">
         <CardHeader>
-          <CardTitle className="font-headline flex items-center gap-2">
+          <CardTitle className="font-headline flex items-center gap-2 text-xl">
             <BrainCircuit className="h-5 w-5 text-primary"/>
-            Related Articles
+            Artikel Terkait
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -62,19 +61,19 @@ export function RelatedArticles({ currentArticleTitle, currentArticleContent, al
   }
 
   return (
-    <Card>
+    <Card className="bg-transparent border-none shadow-none">
       <CardHeader>
-        <CardTitle className="font-headline flex items-center gap-2">
+        <CardTitle className="font-headline flex items-center gap-2 text-xl">
             <BrainCircuit className="h-5 w-5 text-primary"/>
-            Related Articles
+            Artikel Terkait
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <ul className="space-y-2">
+        <ul className="space-y-3">
           {related.map((title) => (
             <li key={title}>
-              <Link href={`/articles/${slugify(title)}`} className="flex items-center gap-2 text-accent hover:underline">
-                <Book className="h-4 w-4"/>
+              <Link href={`/articles/${slugify(title)}`} className="flex items-start gap-3 text-muted-foreground hover:text-primary transition-colors">
+                <Book className="h-4 w-4 mt-1 shrink-0"/>
                 <span>{title}</span>
               </Link>
             </li>

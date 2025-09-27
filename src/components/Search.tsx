@@ -85,45 +85,45 @@ export function Search({ articles }: Props) {
   const displayArticles = query.trim() ? results : articles;
 
   return (
-    <div className="space-y-6">
-      <div className="relative">
-        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+    <div className="space-y-8" id="search-section">
+      <div className="relative max-w-2xl mx-auto">
+        <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Search for a dinosaur..."
-          className="w-full pl-10 text-base"
+          placeholder="Cari Stegosaurus, Triceratops, dll..."
+          className="w-full pl-12 py-6 text-lg rounded-full"
           onChange={handleSearch}
           value={query}
         />
-        {isPending && <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 animate-spin text-muted-foreground" />}
+        {isPending && <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 animate-spin text-muted-foreground" />}
       </div>
       
       {displayArticles.length === 0 && query.trim() && (
         <div className="text-center py-10">
-            <p className="text-lg font-medium">No dinosaurs found</p>
-            <p className="text-muted-foreground">Try a different search term.</p>
+            <p className="text-lg font-medium">Tidak ada dinosaurus yang ditemukan</p>
+            <p className="text-muted-foreground">Coba kata kunci pencarian yang berbeda.</p>
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {displayArticles.map((article) => {
           const image = placeholderImages.find(p => p.id === article.image) || placeholderImages[0];
           return (
             <Link href={`/articles/${article.slug}`} key={article.slug} className="group block">
-              <Card className="h-full transition-all duration-300 ease-in-out group-hover:shadow-xl group-hover:-translate-y-1">
-                <CardHeader>
-                  <div className="aspect-video relative overflow-hidden rounded-t-lg -mt-6 -mx-6 mb-4">
-                     <Image
-                        src={image.imageUrl}
-                        alt={article.title}
-                        fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        data-ai-hint={image.imageHint}
-                      />
-                  </div>
-                  <CardTitle className="font-headline text-2xl">{article.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
+              <Card className="h-full transition-all duration-300 ease-in-out group-hover:shadow-2xl group-hover:-translate-y-2 border-transparent hover:border-primary">
+                 <CardHeader className="p-0">
+                    <div className="aspect-video relative overflow-hidden rounded-t-lg">
+                       <Image
+                          src={image.imageUrl}
+                          alt={article.title}
+                          fill
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          data-ai-hint={image.imageHint}
+                        />
+                    </div>
+                  </CardHeader>
+                <CardContent className="p-6">
+                  <CardTitle className="font-headline text-2xl mb-2">{article.title}</CardTitle>
                   <CardDescription>{article.summary}</CardDescription>
                 </CardContent>
               </Card>

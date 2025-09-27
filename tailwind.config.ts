@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['PT Sans', 'sans-serif'],
+        body: ['"Open Sans"', 'sans-serif'],
+        headline: ['Oswald', 'sans-serif'],
         code: ['Source Code Pro', 'monospace'],
       },
       colors: {
